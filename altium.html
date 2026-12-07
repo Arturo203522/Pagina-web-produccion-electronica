@@ -49,8 +49,12 @@
 </div>
 
 <div class="page-toc">
+  <a href="#grp-altium-librerias">Librerías de componentes</a>
   <a href="#grp-altium-esquematico">Esquemático</a>
   <a href="#grp-altium-pcb">Diseño de la PCB</a>
+  <a href="#grp-altium-pequena">Versión pequeña</a>
+  <a href="#grp-altium-jlcpcb">Pedir la PCB</a>
+  <a href="#grp-altium-soldada">Placa soldada</a>
 </div>
 
 <div class="tool-page-body">
@@ -59,7 +63,7 @@
 
 <div class="process-intro" style="margin-top:8px;">
   <h3>Proceso paso a paso</h3>
-  <p>En esta práctica, en equipo, diseñamos una consola portátil tipo Gameboy: un ESP32 como cerebro, botones para jugar, una pantalla y un sistema de alimentación con batería.</p>
+  <p>En esta práctica, en equipo, diseñamos una consola portátil tipo Gameboy: un ESP32 como cerebro, botones para jugar y un sistema de alimentación con batería. Hicimos una versión con pantalla y una versión más pequeña sin ella, que es la que se ve soldada al final.</p>
 </div>
 
 <div class="ref-card" style="margin-bottom:30px;">
@@ -67,8 +71,44 @@
   <p style="margin:0; color:var(--ink-dim); font-size:15px;">Diseñar en Altium Designer el esquemático y la PCB de una consola portátil tipo Gameboy basada en un ESP32, aplicando las etapas de captura del esquemático, acomodo de componentes y ruteo de la placa.</p>
 </div>
 
+<h5 class="step-group-title" id="grp-altium-librerias">Librerías de componentes</h5>
+<ul class="step-list">
+            <li id="step-altium-librerias">
+              <div class="step-text">
+                <strong>Librerías de los componentes</strong>
+                <span>Estas son las librerías (.IntLib) de varios de los componentes que usamos. Cada una incluye el símbolo para el esquemático y la huella para la placa, y para usar un componente en Altium hay que cargar su librería. Según la información guardada dentro de los archivos, vienen de SnapEDA.</span>
+                <a class="step-link-callout" href="librerias/1N4007G.IntLib" download>1N4007G.IntLib</a>
+                <span>Diodo estándar de 1000 V y 1 A, de orificio pasante (encapsulado DO-41). Es el diodo D1.</span>
+                <a class="step-link-callout" href="librerias/500ASSP1M2QE.IntLib" download>500ASSP1M2QE.IntLib</a>
+                <span>Interruptor deslizable de la serie 500A de E-Switch, de 3 pines, tipo SPDT ON-ON y de 3 A. Es el interruptor S1.</span>
+                <a class="step-link-callout" href="librerias/68002-109HLF.IntLib" download>68002-109HLF.IntLib</a>
+                <span>Conector de pines (header) de una fila y 9 posiciones, con separación de 2.54 mm, de Amphenol FCI. Es el conector J1 de la versión con pantalla.</span>
+                <a class="step-link-callout" href="librerias/MT3608_DC-DC_STEP_UP_CONVERTER_2A_BOOSTER_MODULE.IntLib" download>MT3608_DC-DC_STEP_UP_CONVERTER_2A_BOOSTER_MODULE.IntLib</a>
+                <span>Módulo elevador de voltaje (step-up) MT3608 de 2 A, de 4 pines.</span>
+                <a class="step-link-callout" href="librerias/TP4056_MICRO-USB_CHARGER_-_1A.IntLib" download>TP4056_MICRO-USB_CHARGER_-_1A.IntLib</a>
+                <span>Módulo cargador TP4056 de 1 A para baterías de litio (ideal para celdas 18650), con conexión micro-USB.</span>
+              </div>
+            </li>
+</ul>
+
 <h5 class="step-group-title" id="grp-altium-esquematico">Esquemático</h5>
 <ul class="step-list">
+            <li id="step-altium-menu-place">
+              <div class="step-thumb has-img"><a href="images/altium-menu-place.jpeg" target="_blank"><img src="images/altium-menu-place.jpeg" alt="Menú Place del esquemático de Altium con Bus, Part, Wire, Net Label, Power Port y otras opciones"></a></div>
+              <div class="step-text">
+                <strong>Abrir el menú Place</strong>
+                <span>En el editor de esquemáticos, al presionar la tecla <kbd class="key">P</kbd> se abre el menú Place, con todo lo que se puede colocar en el esquemático: Bus, Bus Entry, Part, Power Port, Wire, Net Label, Port, Off Sheet Connector, Sheet Symbol, Text String, Text Frame, Note, entre otros.</span>
+                <span>La opción "Part..." sirve para buscar y colocar los componentes; "Wire" (<kbd class="key">Ctrl</kbd>+<kbd class="key">W</kbd>) para conectarlos con cables; y "Net Label" para ponerle nombre a una red.</span>
+              </div>
+            </li>
+            <li id="step-altium-power-port">
+              <div class="step-thumb has-img"><a href="images/altium-power-port.jpeg" target="_blank"><img src="images/altium-power-port.jpeg" alt="Menú de puertos de alimentación de Altium con GND, VCC, +12, +5, -5 y otros estilos"></a></div>
+              <div class="step-text">
+                <strong>Colocar los puertos de alimentación</strong>
+                <span>Los puertos de alimentación (Power Port) también están en la barra de herramientas. Al abrir su menú aparecen las opciones GND, VCC, +12, +5, -5 y otros estilos (flecha, onda, barra, círculo, Signal Ground y Earth). En la imagen está resaltado "Place GND power port", para colocar la tierra.</span>
+                <span>Un puerto de alimentación conecta por nombre todos los puntos que comparten la misma red (por ejemplo GND o 5V), sin tener que dibujar cables entre ellos.</span>
+              </div>
+            </li>
             <li id="step-altium-esquematico-pantalla">
               <div class="step-thumb has-img"><a href="images/altium-esquematico-pantalla.jpeg" target="_blank"><img src="images/altium-esquematico-pantalla.jpeg" alt="Esquemático en Altium con el ESP32, los botones, el sistema de alimentación y el módulo de pantalla DS1"></a></div>
               <div class="step-text">
@@ -111,6 +151,126 @@
               <div class="step-text">
                 <strong>Vista 3D de la placa</strong>
                 <span>Altium también permite ver la placa en 3D, con los modelos de los componentes sobre ella. Así se puede revisar cómo quedaría el diseño terminado antes de fabricarlo.</span>
+              </div>
+            </li>
+</ul>
+
+<h5 class="step-group-title" id="grp-altium-pequena">Versión pequeña de la consola</h5>
+<ul class="step-list">
+            <li id="step-altium-esquematico-pequeno">
+              <div class="step-thumb has-img"><a href="images/altium-esquematico-pequeno.jpeg" target="_blank"><img src="images/altium-esquematico-pequeno.jpeg" alt="Esquemático de la versión pequeña, sin pantalla, con el ESP32 U3, los botones S2 a S9 y la alimentación"></a></div>
+              <div class="step-text">
+                <strong>Esquemático de la versión pequeña</strong>
+                <span>El proyecto de esta versión se llama "Gameboypequeño" y no lleva pantalla. En el esquemático quedan la alimentación (cargador TP4056 en U1, interruptor S1, elevador MT3608 en U2 y diodo D1, que entregan los 5 V), el ESP32 (U3) al centro y los ocho botones (S2 a S9), todos conectados a tierra.</span>
+                <span>Al pasar el cursor sobre un componente, Altium muestra su designador y su nombre, por ejemplo "Part U3 ESP32-DEVKITC-32D".</span>
+              </div>
+            </li>
+            <li id="step-altium-design-update">
+              <div class="step-thumb has-img"><a href="images/altium-design-update.jpeg" target="_blank"><img src="images/altium-design-update.jpeg" alt="Menú Design del editor de PCB con Update Schematics e Import Changes From Gameboypequeño.PrjPcb"></a></div>
+              <div class="step-text">
+                <strong>Pasar el esquemático a la placa</strong>
+                <span>En el editor de PCB, el menú Design tiene las opciones para sincronizar el esquemático con la placa: "Import Changes From Gameboypequeño.PrjPcb" trae a la placa los cambios del esquemático, y "Update Schematics in Gameboypequeño.PrjPcb" hace lo contrario.</span>
+                <span>En el panel Projects, del lado izquierdo, se ven los documentos del proyecto: PCB1.PcbDoc (la placa) y Sheet1.SchDoc (el esquemático).</span>
+              </div>
+            </li>
+            <li id="step-altium-auto-route">
+              <div class="step-thumb has-img"><a href="images/altium-auto-route.jpeg" target="_blank"><img src="images/altium-auto-route.jpeg" alt="Menú Route de Altium con Auto Route y la opción All seleccionada"></a></div>
+              <div class="step-text">
+                <strong>Rutear con Auto Route</strong>
+                <span>Para rutear la placa usamos el menú Route → Auto Route → "All...", que conecta automáticamente todas las conexiones pendientes.</span>
+                <span>Abajo se ven las capas con las que se trabaja: la capa superior (Top Layer) en rojo y la inferior (Bottom Layer) en azul.</span>
+              </div>
+            </li>
+            <li id="step-altium-pcb-pequena" class="pair">
+              <div class="step-text">
+                <strong>Placa acomodada y ruteada</strong>
+                <span>Así quedó la placa con los componentes acomodados y las pistas ruteadas: las rojas van por la capa superior y las azules por la inferior.</span>
+                <span>Los botones están alrededor del ESP32 (U3) y la alimentación (cargador U1, interruptor S1 y elevador U2) quedó del lado derecho. La segunda imagen es otra vista de la misma placa.</span>
+              </div>
+              <div class="step-thumb-row">
+                <div class="step-thumb has-img"><a href="images/altium-pcb-pequena.jpeg" target="_blank"><img src="images/altium-pcb-pequena.jpeg" alt="PCB de la versión pequeña con los componentes acomodados y las pistas ruteadas en rojo y azul"></a></div>
+                <div class="step-thumb has-img"><a href="images/altium-pcb-pequena-vista2.jpeg" target="_blank"><img src="images/altium-pcb-pequena-vista2.jpeg" alt="Otra vista de la PCB de la versión pequeña ya ruteada"></a></div>
+              </div>
+            </li>
+            <li id="step-altium-pcb-pequena-3d">
+              <div class="step-thumb has-img"><a href="images/altium-pcb-pequena-3d.jpeg" target="_blank"><img src="images/altium-pcb-pequena-3d.jpeg" alt="Vista 3D de la PCB de la versión pequeña"></a></div>
+              <div class="step-text">
+                <strong>Vista 3D de la versión pequeña</strong>
+                <span>En 3D se ve la placa con los modelos de los componentes: el ESP32 al centro, los botones alrededor, el interruptor (S1), el diodo (D1) y los módulos de carga y de elevador de voltaje del lado derecho.</span>
+              </div>
+            </li>
+            <li id="step-altium-exportar">
+              <div class="step-thumb has-img"><a href="images/altium-exportar.jpeg" target="_blank"><img src="images/altium-exportar.jpeg" alt="Menú File → Export de Altium con los formatos disponibles"></a></div>
+              <div class="step-text">
+                <strong>Exportar el diseño</strong>
+                <span>Para exportar, en el menú File se elige "Export". Ahí aparecen los formatos disponibles: DXF/DWG, Netlist Schematic, Orcad SDT Schematic, Orcad v7 Capture Design y P-CAD V16 Schematic Design, además de "Add Exporter..." para agregar más.</span>
+              </div>
+            </li>
+</ul>
+
+<h5 class="step-group-title" id="grp-altium-jlcpcb">Pedir la PCB en JLCPCB</h5>
+<ul class="step-list">
+            <li id="step-altium-jlcpcb-entrar" class="pair">
+              <div class="step-text">
+                <strong>Entrar a JLCPCB</strong>
+                <a class="step-link-callout" href="https://jlcpcb.com/" target="_blank">https://jlcpcb.com/</a>
+                <span>Esta es la página que usamos para mandar a fabricar la PCB. Se da clic en "Order Now" y, en "Select Product", se deja seleccionado "Standard PCB/PCBA".</span>
+                <span>Después se da clic en "Add gerber file" para subir el archivo del diseño. Solo acepta archivos zip o rar de máximo 100 MB.</span>
+              </div>
+              <div class="step-thumb-row">
+                <div class="step-thumb has-img"><a href="images/jlcpcb-order-now.jpeg" target="_blank"><img src="images/jlcpcb-order-now.jpeg" alt="Botón Order Now de JLCPCB" style="width:auto; max-width:100%; padding:24px 0;"></a></div>
+                <div class="step-thumb has-img"><a href="images/jlcpcb-add-gerber.jpeg" target="_blank"><img src="images/jlcpcb-add-gerber.jpeg" alt="Página de JLCPCB con Standard PCB/PCBA seleccionado y el botón Add gerber file"></a></div>
+              </div>
+            </li>
+            <li id="step-altium-jlcpcb-cotizacion" class="pair">
+              <div class="step-text">
+                <strong>Revisar las especificaciones y guardar en el carrito</strong>
+                <span>Al subir el archivo, JLCPCB muestra la placa por sus dos lados y detecta que es una placa de 2 capas de 123.57×105.03 mm. Las opciones quedaron con material FR-4, 2 capas, cantidad de 5 piezas y tipo de producto "Industrial/Consumer electronics". Arriba también hay opciones para volver a subir el archivo (Re-Upload) y revisar los Gerbers (Gerber Viewer).</span>
+                <span>Con todo revisado se da clic en "SAVE TO CART".</span>
+              </div>
+              <div class="step-thumb-row">
+                <div class="step-thumb has-img"><a href="images/jlcpcb-cotizacion.jpeg" target="_blank"><img src="images/jlcpcb-cotizacion.jpeg" alt="Cotización de JLCPCB con la vista de la placa por ambos lados y las especificaciones seleccionadas"></a></div>
+                <div class="step-thumb has-img"><a href="images/jlcpcb-save-to-cart.jpeg" target="_blank"><img src="images/jlcpcb-save-to-cart.jpeg" alt="Botón SAVE TO CART de JLCPCB" style="width:auto; max-width:100%; padding:24px 0;"></a></div>
+              </div>
+            </li>
+            <li id="step-altium-jlcpcb-carrito">
+              <div class="step-thumb has-img"><a href="images/jlcpcb-carrito.jpeg" target="_blank"><img src="images/jlcpcb-carrito.jpeg" alt="Carrito de JLCPCB con la placa Mini_Y3, cantidad 5, 2 días de fabricación y precio de 10.30 dólares"></a></div>
+              <div class="step-text">
+                <strong>Revisar el carrito</strong>
+                <span>En el carrito aparece nuestra placa (Mini_Y3, color verde, 1.6 mm de grosor y acabado OSP) con cantidad de 5, un tiempo de fabricación de 2 días y un precio de $10.30. A la derecha se ve el resumen del pedido, con la fecha estimada de envío, y para terminar se da clic en "Secure Checkout".</span>
+              </div>
+            </li>
+</ul>
+
+<h5 class="step-group-title" id="grp-altium-soldada">Placa soldada</h5>
+<ul class="step-list">
+            <li id="step-altium-tecnica-soldar">
+              <div class="step-thumb has-img"><a href="images/altium-tecnica-soldar.jpeg" target="_blank"><img src="images/altium-tecnica-soldar.jpeg" alt="Guía de la forma correcta de soldar, con los 4 pasos y ejemplos de soldaduras buenas y malas"></a></div>
+              <div class="step-text">
+                <strong>Forma correcta de soldar</strong>
+                <span>Antes de soldar seguimos esta guía: 1) se calienta la terminal de 2 a 3 segundos, 2) se agrega la soldadura, 3) se sigue calentando de 1 a 2 segundos y 4) se deja enfriar sin soplar.</span>
+                <span>Abajo se muestra cómo se ve cada resultado: una soldadura perfecta queda como un pequeño cono liso, y también hay ejemplos de mucha soldadura, poca soldadura, terminal fría, terminal muy caliente y terminales muy cercanas que se llegan a juntar.</span>
+              </div>
+            </li>
+            <li id="step-altium-soldando">
+              <div class="step-thumb has-img"><a href="images/altium-soldando-cautin.jpeg" target="_blank"><img src="images/altium-soldando-cautin.jpeg" alt="Cautín soldando las patas de un componente por la parte de atrás de la placa"></a></div>
+              <div class="step-text">
+                <strong>Soldar los componentes</strong>
+                <span>Con el cautín se sueldan las patas de los componentes por la parte de atrás de la placa. A un lado se ven las tiras de pines (headers).</span>
+              </div>
+            </li>
+            <li id="step-altium-placa-atras">
+              <div class="step-thumb has-img"><a href="images/altium-placa-atras.jpeg" target="_blank"><img src="images/altium-placa-atras.jpeg" alt="Parte de atrás de la placa con las soldaduras y las pistas de cobre"></a></div>
+              <div class="step-text">
+                <strong>Parte de atrás de la placa</strong>
+                <span>Así se ve la parte de atrás con las soldaduras de los componentes y las pistas de cobre. Las dos filas de orificios del centro son donde va el ESP32.</span>
+              </div>
+            </li>
+            <li id="step-altium-placa-soldada">
+              <div class="step-thumb has-img"><a href="images/altium-placa-soldada.jpeg" target="_blank"><img src="images/altium-placa-soldada.jpeg" alt="Placa terminada con los botones, el cargador, el elevador de voltaje, el diodo y el interruptor soldados"></a></div>
+              <div class="step-text">
+                <strong>Placa terminada</strong>
+                <span>Esta es la placa ya con los componentes soldados: los ocho botones (S2 a S9), el módulo cargador (U1), el elevador de voltaje (U2), el diodo (D1) y el interruptor (S1). En la zona de U3 se ven los orificios donde va el ESP32, que en la foto todavía no está montado.</span>
               </div>
             </li>
 </ul>
