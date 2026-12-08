@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soldaduras — Producción Electrónica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="site-shell">
+  <aside class="sidebar">
+    <a href="index.html" class="brand">Producción Electrónica</a>
+    <span class="brand-sub">Ingeniería Mecatrónica · Ibero Puebla</span>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <details class="sidebar-group" open>
+        <summary>Práctica 1</summary>
+        <div class="sidebar-subnav">
+          <a href="kicad.html">KiCad</a>
+          <a href="mods.html">Mods</a>
+          <a href="monofab.html">MonoFab</a>
+        </div>
+      </details>
+      <details class="sidebar-group" open>
+        <summary>Práctica 2</summary>
+        <div class="sidebar-subnav">
+          <a href="multisim.html">Multisim</a>
+        </div>
+      </details>
+      <details class="sidebar-group" open>
+        <summary>Práctica 3</summary>
+        <div class="sidebar-subnav">
+          <a href="altium.html">Altium</a>
+        </div>
+      </details>
+      <details class="sidebar-group" open>
+        <summary>Práctica 4</summary>
+        <div class="sidebar-subnav">
+          <a href="soldaduras.html" class="active">Soldaduras</a>
+        </div>
+      </details>
+    </nav>
+  </aside>
+
+  <div class="site-main">
+
+<div class="tool-page-header">
+  <div class="kicker">Práctica 4</div>
+  <h1>Soldaduras</h1>
+  <p>Herramientas, técnica y proceso de soldado de las placas que fabricamos.</p>
+</div>
+
+<div class="page-toc">
+  <a href="#grp-sold-materiales">Herramientas y materiales</a>
+  <a href="#grp-sold-altium">Técnica y placa soldada (Altium)</a>
+  <a href="#grp-sold-pcb1">Placa de la Práctica 1</a>
+</div>
+
+<div class="tool-page-body">
+
+<p class="stage-intro">Soldar es unir las terminales de los componentes con las pistas de cobre de la placa usando un metal que se funde con calor. Esa unión es la que deja el componente fijo y conectado eléctricamente.</p>
+
+<div class="ref-card" style="margin-bottom:30px;">
+  <h4>Objetivo</h4>
+  <p style="margin:0; color:var(--ink-dim); font-size:15px;">Conocer para qué sirve cada herramienta y material de soldadura, aplicar la técnica correcta para soldar los componentes de una PCB y comprobar que el circuito funcione.</p>
+</div>
+
+<h5 class="step-group-title" id="grp-sold-materiales">Herramientas y materiales</h5>
+<ul class="step-list">
+  <li id="step-sold-cautin">
+    <div class="step-thumb has-img"><a href="images/soldaduras-cautin.png" target="_blank"><img src="images/soldaduras-cautin.png" alt="Cautín eléctrico con mango naranja y gris y punta metálica"></a></div>
+    <div class="step-text">
+      <strong>Cautín</strong>
+      <span>Es la herramienta que da el calor. Se conecta a la corriente y su punta se calienta lo suficiente para fundir la soldadura. Se apoya la punta sobre la terminal del componente y la pista de cobre para calentarlas al mismo tiempo.</span>
+    </div>
+  </li>
+  <li id="step-sold-soldadura">
+    <div class="step-thumb has-img"><a href="images/soldaduras-soldadura.png" target="_blank"><img src="images/soldaduras-soldadura.png" alt="Rollo de soldadura de estaño y plomo en un tubo"></a></div>
+    <div class="step-text">
+      <strong>Soldadura de estaño/plomo</strong>
+      <span>Es el alambre metálico que se funde para hacer la unión. Es una aleación de estaño y plomo que se derrite a baja temperatura; al enfriarse se endurece y deja la terminal sujeta a la placa y conectada a la pista.</span>
+    </div>
+  </li>
+  <li id="step-sold-pasta">
+    <div class="step-thumb has-img"><a href="images/soldaduras-pasta.png" target="_blank"><img src="images/soldaduras-pasta.png" alt="Bote azul abierto con pasta para soldar de color amarillo"></a></div>
+    <div class="step-text">
+      <strong>Pasta para soldar (fundente)</strong>
+      <span>Sirve para que la soldadura se adhiera mejor. Limpia el óxido de las superficies metálicas y ayuda a que la soldadura fluya y cubra bien la terminal y la pista. Se aplica en poca cantidad antes de soldar.</span>
+    </div>
+  </li>
+</ul>
+
+<h5 class="step-group-title" id="grp-sold-altium">Técnica y placa soldada (Altium)</h5>
+<ul class="step-list">
+            <li id="step-altium-tecnica-soldar">
+              <div class="step-thumb has-img"><a href="images/altium-tecnica-soldar.jpeg" target="_blank"><img src="images/altium-tecnica-soldar.jpeg" alt="Guía de la forma correcta de soldar, con los 4 pasos y ejemplos de soldaduras buenas y malas"></a></div>
+              <div class="step-text">
+                <strong>Forma correcta de soldar</strong>
+                <span>Antes de soldar seguimos esta guía: 1) se calienta la terminal de 2 a 3 segundos, 2) se agrega la soldadura, 3) se sigue calentando de 1 a 2 segundos y 4) se deja enfriar sin soplar.</span>
+                <span>Abajo se muestra cómo se ve cada resultado: una soldadura perfecta queda como un pequeño cono liso, y también hay ejemplos de mucha soldadura, poca soldadura, terminal fría, terminal muy caliente y terminales muy cercanas que se llegan a juntar.</span>
+              </div>
+            </li>
+            <li id="step-altium-soldando">
+              <div class="step-thumb has-img"><a href="images/altium-soldando-cautin.jpeg" target="_blank"><img src="images/altium-soldando-cautin.jpeg" alt="Cautín soldando las patas de un componente por la parte de atrás de la placa"></a></div>
+              <div class="step-text">
+                <strong>Soldar los componentes</strong>
+                <span>Con el cautín se sueldan las patas de los componentes por la parte de atrás de la placa. A un lado se ven las tiras de pines (headers).</span>
+              </div>
+            </li>
+            <li id="step-altium-placa-atras">
+              <div class="step-thumb has-img"><a href="images/altium-placa-atras.jpeg" target="_blank"><img src="images/altium-placa-atras.jpeg" alt="Parte de atrás de la placa con las soldaduras y las pistas de cobre"></a></div>
+              <div class="step-text">
+                <strong>Parte de atrás de la placa</strong>
+                <span>Así se ve la parte de atrás con las soldaduras de los componentes y las pistas de cobre. Las dos filas de orificios del centro son donde va el ESP32.</span>
+              </div>
+            </li>
+            <li id="step-altium-placa-soldada">
+              <div class="step-thumb has-img"><a href="images/altium-placa-soldada.jpeg" target="_blank"><img src="images/altium-placa-soldada.jpeg" alt="Placa terminada con los botones, el cargador, el elevador de voltaje, el diodo y el interruptor soldados"></a></div>
+              <div class="step-text">
+                <strong>Placa terminada</strong>
+                <span>Esta es la placa ya con los componentes soldados: los ocho botones (S2 a S9), el módulo cargador (U1), el elevador de voltaje (U2), el diodo (D1) y el interruptor (S1). En la zona de U3 se ven los orificios donde va el ESP32, que en la foto todavía no está montado.</span>
+              </div>
+            </li>
+</ul>
+
+
+<h5 class="step-group-title" id="grp-sold-pcb1">Placa de la Práctica 1</h5>
+<ul class="step-list">
+  <li id="step-sold-soldando-pcb">
+    <div class="step-thumb has-img"><a href="images/soldaduras-soldando-pcb.jpeg" target="_blank"><img src="images/soldaduras-soldando-pcb.jpeg" alt="Cautín y soldadura aplicados sobre una terminal de una placa fresada"></a></div>
+    <div class="step-text">
+      <strong>Soldando sobre la placa</strong>
+      <span>Aquí se ve el momento de soldar: la punta del cautín toca la terminal y la pista, y el alambre de soldadura se acerca hasta ese punto para que se funda y forme la unión.</span>
+    </div>
+  </li>
+  <li id="step-sold-pcb-soldada">
+    <div class="step-thumb has-img"><a href="images/soldaduras-pcb-soldada.jpeg" target="_blank"><img src="images/soldaduras-pcb-soldada.jpeg" alt="PCB con cuatro botones azules, cuatro LEDs, resistencias SMD y cuatro pines soldados"></a></div>
+    <div class="step-text">
+      <strong>Placa terminada</strong>
+      <span>Así quedó la placa con todo soldado: cuatro botones, cuatro LEDs, sus resistencias de montaje superficial (SMD) y una tira de cuatro pines para conectar la alimentación.</span>
+    </div>
+  </li>
+  <li id="step-sold-pcb-funcionando">
+    <div class="step-thumb has-img">
+      <video controls preload="metadata" playsinline style="display:block; width:auto; max-width:100%; max-height:640px; margin:0 auto; background:#000;">
+        <source src="images/soldaduras-pcb-funcionando.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+    </div>
+    <div class="step-text">
+      <strong>Prueba de funcionamiento</strong>
+      <span>En el video la placa se conecta con dos cables a los pines de alimentación y, al presionar los botones, se encienden los LEDs. Así comprobamos que las soldaduras quedaron bien.</span>
+    </div>
+  </li>
+</ul>
+
+</div>
+
+  </div>
+</div>
+
+</body>
+</html>
